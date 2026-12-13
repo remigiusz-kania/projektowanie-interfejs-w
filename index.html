@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kartki świąteczne</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🎄 Kartki świąteczne</h1>
+    <div id="account">
+      <span id="accountName">Niezalogowano</span>
+      <button id="loginBtn">Zaloguj do Gmaila</button>
+      <button id="logoutBtn" hidden>Wyloguj</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="preview">
+      <canvas id="canvas"></canvas>
+      <div class="row">
+        <button id="newImageBtn">🖼️ Losuj obrazek</button>
+        <button id="newTextBtn">✨ Losuj hasło</button>
+        <button id="downloadBtn">⬇️ Pobierz PNG</button>
+      </div>
+    </section>
+
+    <section class="form">
+      <label for="recipients">Odbiorcy (JSON: <code>"imię": "email"</code>)</label>
+      <textarea id="recipients" rows="8" spellcheck="false">{
+  "Anna": "anna@example.com",
+  "Piotr": "piotr@example.com"
+}</textarea>
+
+      <label for="subject">Temat wiadomości</label>
+      <input id="subject" type="text" value="Życzenia świąteczne 🎄">
+
+      <label for="bodyText">Treść nad obrazkiem (użyj <code>{imie}</code>)</label>
+      <input id="bodyText" type="text" value="Cześć {imie}! Mam dla Ciebie świąteczną kartkę:">
+
+      <label class="check"><input type="checkbox" id="perTextChk" checked> Inne hasło dla każdego odbiorcy</label>
+      <label class="check"><input type="checkbox" id="perImageChk"> Inny obrazek dla każdego odbiorcy</label>
+
+      <div class="row">
+        <button id="previewBtn">👁️ Podgląd dla pierwszego odbiorcy</button>
+        <button id="sendBtn" class="primary">📧 Wyślij</button>
+      </div>
+
+      <ul id="log"></ul>
+    </section>
+  </main>
+
+  <script src="https://accounts.google.com/gsi/client"></script>
+  <script src="config.js"></script>
+  <script src="greetings.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
